@@ -1,0 +1,60 @@
+@model List<Practica03_G5.Models.Abonos>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Abonos</title>
+    <link href="~/css/consulta.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div style="display: flex; align-items: center;">
+                    <a href="javascript:history.back()" class="btn" style="background-color: transparent; color: white; font-size: 2rem; margin-right: 20px; padding: 0.5rem 1rem;">
+                        <i style="font-weight: bold; display: inline-block; transform: scale(1.5, 1.2);">←</i>
+                    </a>
+                    <div class="logo">Consulta de Abonos</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Listado de Abonos</h2>
+                <div class="card-tools">
+                    <button class="btn btn-primary" onclick="location.href='/Registro/RegistrarAbono'">Nuevo Abono</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Abono</th>
+                            <th>ID Compra</th>
+                            <th>Monto</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var abono in Model)
+                        {
+                            <tr>
+                                <td>@abono.Id_Abono</td>
+                                <td>@abono.Id_Compra</td>
+                                <td>$@abono.Monto.ToString("N2")</td>
+                                <td>@abono.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

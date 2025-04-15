@@ -18,9 +18,7 @@ namespace Practica03_G5.Models
         [Required]
         public DateTime Fecha { get; set; }
 
-
         [ForeignKey("Id_Compra")]
-        public virtual Principal Principal { get; set; }
-
+        public virtual Principal? Principal { get; set; }
     }
 }

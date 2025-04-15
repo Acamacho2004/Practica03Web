@@ -1,3 +1,4 @@
+using Dapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -294,6 +295,27 @@ namespace Practica03_G5_API.Controllers
             catch (Exception ex)
             {
                 return StatusCode(500, new { Error = $"Error interno del servidor: {ex.Message}" });
+            }
+        }
+
+
+        [HttpGet]
+        [Route("ConsultarAbono")]
+        public async Task<IActionResult> ConsultarAbono()
+        {
+            try
+            {
+                using (var conexion = new SqlConnection(_connectionString))
+                {
+                    var abonos = await conexion.QueryAsync<Abonos>("ConsultarAbono",
+                        commandType: CommandType.StoredProcedure);
+
+                    return Ok(abonos);
+                }
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Error = ex.Message });
             }
         }
 

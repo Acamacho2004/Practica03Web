@@ -1,4 +1,4 @@
-@model Practica03_G5.Models.Abonos
+@model Practica03_G5.Models.AbonoDTO
 
 <!DOCTYPE html>
 <html lang="es">
@@ -125,7 +125,7 @@
                 </div>
             }
 
-            <form action="@Url.Action("RegistrarAbono", "Registro")" method="post">
+            <form action="@Url.Action("RegistrarAbono", "Registro")" method="post" onsubmit="return validarFormulario()">
                 <div class="form-group">
                     <label>Compra</label>
                     <select class="select-compra" id="compraSelect" onchange="actualizarIdCompra(this.value)">
@@ -145,14 +145,14 @@
                             }
                         }
                     </select>
-                    <button type="button" class="btn-consultar" onclick="consultarSaldo()">Consultar</button>
+                    <button type="button" class="btn-consultar" onclick="location.href='/Registro/ConsultarAbono'">Consultar Abonos</button>
                 </div>
 
                 <input asp-for="Id_Compra" type="hidden" value="@ViewBag.Id_Compra" />
 
                 <div class="form-group">
                     <label>Saldo Anterior</label>
-                    <input type="number" step="0.01" class="form-control" id="saldoAnterior" value="@ViewBag.SaldoAnterior" />
+                    <input type="number" step="0.01" class="form-control" id="saldoAnterior" value="@(ViewBag.SaldoAnterior ?? 0)" readonly />
                 </div>
 
                 <div class="form-group">
@@ -175,35 +175,81 @@
         <script>
             function actualizarIdCompra(id) {
                 document.getElementById('Id_Compra').value = id;
+                console.log('ID de compra actualizado:', id);
                 consultarSaldo();
             }
 
             function consultarSaldo() {
                 var compraId = document.getElementById('compraSelect').value;
+                console.log('Consultando saldo para compra ID:', compraId);
+                
                 if (compraId) {
-                    fetch('/Registro/ObtenerSaldoCompra?id=' + compraId)
-                        .then(response => response.json())
+                    fetch('/Registro/ObtenerSaldoCompra/' + compraId)
+                        .then(response => {
+                            console.log('Respuesta recibida:', response.status);
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
                         .then(data => {
-                            if (data.saldo) {
+                            console.log('Datos recibidos:', data);
+                            if (data.saldo !== undefined) {
                                 document.getElementById('saldoAnterior').value = data.saldo;
+                                console.log('Saldo actualizado:', data.saldo);
+                            } else {
+                                console.log('No se encontró el saldo en la respuesta:', data);
                             }
                         })
-                        .catch(error => console.error('Error:', error));
+                        .catch(error => {
+                            console.error('Error al consultar saldo:', error);
+                            console.error('Detalles del error:', error.message);
+                            document.getElementById('saldoAnterior').value = 0;
+                        });
+                } else {
+                    console.log('No hay compra seleccionada');
+                    document.getElementById('saldoAnterior').value = 0;
                 }
             }
 
-            document.querySelector('form').addEventListener('submit', function(e) {
-                if (!document.getElementById('Id_Compra').value) {
-                    e.preventDefault();
-                    alert('Por favor seleccione una compra');
-                    return;
+            // Inicializar el saldo cuando se carga la página
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('Página cargada');
+                var compraId = document.getElementById('compraSelect').value;
+                if (compraId) {
+                    console.log('Compra pre-seleccionada:', compraId);
+                    consultarSaldo();
                 }
-                e.preventDefault();
-                this.submit();
-                setTimeout(function() {
-                    window.location.href = '@Url.Action("ObtenerTodasLasCompras", "Registro")';
-                }, 500);
             });
+
+            function validarFormulario() {
+                var idCompra = document.getElementById('Id_Compra').value;
+                var monto = document.getElementById('Monto').value;
+                var saldoAnterior = document.getElementById('saldoAnterior').value;
+
+                console.log('Validando formulario:', {
+                    idCompra: idCompra,
+                    monto: monto,
+                    saldoAnterior: saldoAnterior
+                });
+
+                if (!idCompra) {
+                    alert('Por favor seleccione una compra');
+                    return false;
+                }
+
+                if (!monto || parseFloat(monto) <= 0) {
+                    alert('El monto debe ser mayor que cero');
+                    return false;
+                }
+
+                if (parseFloat(monto) > parseFloat(saldoAnterior)) {
+                    alert('El monto no puede ser mayor al saldo disponible');
+                    return false;
+                }
+
+                return true;
+            }
         </script>
     }
 </body>
