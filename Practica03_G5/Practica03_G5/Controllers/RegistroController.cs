@@ -388,7 +388,7 @@ namespace Practica03_G5.Controllers
             }
         }
 
-        // Clase para deserializar la respuesta de la API
+        
         private class SaldoResponse
         {
             public decimal Saldo { get; set; }
