@@ -147,3 +147,15 @@ BEGIN
     SELECT SCOPE_IDENTITY() AS Id_Compra
 END
 GO
+
+
+
+---------------ConsultarAbono-------------
+
+CREATE PROCEDURE ConsultarAbono
+AS
+BEGIN
+    SELECT Id_Abono, Id_Compra, Monto, Fecha
+    FROM Abonos
+    ORDER BY Fecha DESC
+END
