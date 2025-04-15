@@ -1,0 +1,75 @@
+﻿@using Practica03_G5.Models
+@model List<Principal>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Compras</title>
+    <link href="~/css/consulta.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div style="display: flex; align-items: center;">
+                    <a href="javascript:history.back()" class="btn" style="background-color: transparent; color: white; font-size: 2rem; margin-right: 20px; padding: 0.5rem 1rem;">
+                        <i style="font-weight: bold; display: inline-block; transform: scale(1.5, 1.2);">←</i>
+                    </a>
+                    <div class="logo">Sistema de Gestión de Consulta</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Listado de Consultas</h2>
+                <div class="card-tools">
+                    <button class="btn btn-primary" onclick="location.href='/Registro/RegistrarPrincipal'">Nuevo Registro</button>
+                    <button class="btn btn-success" onclick="location.href='/Registro/ObtenerComprasPendientes'">Compras Pendientes</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código Compra</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Saldo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compras-table">
+                        @foreach (var item in Model)
+                        {
+                            string badgeClass = "badge-warning"; 
+
+                            if (item.Estado.ToLower() == "pendiente")
+                            {
+                                badgeClass = "badge-danger"; 
+                            }
+                            else if (item.Estado.ToLower() == "aceptado" || item.Estado.ToLower() == "completado")
+                            {
+                                badgeClass = "badge-success"; 
+                            }
+
+                            <tr>
+                                <td>@item.Id_Compra</td>
+                                <td>@item.Descripcion</td>
+                                <td>$@item.Precio.ToString("N2")</td>
+                                <td>$@item.Saldo.ToString("N2")</td>
+                                <td><span class="badge @badgeClass">@item.Estado</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
