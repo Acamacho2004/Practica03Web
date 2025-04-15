@@ -1,0 +1,83 @@
+@model Practica03_G5.Models.Principal
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Compra</title>
+    <link href="~/css/consulta.css" rel="stylesheet" />
+    <link href="~/css/principal.css" rel="stylesheet" />
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div style="display: flex; align-items: center;">
+                    <a href="javascript:history.back()" class="btn" style="background-color: transparent; color: white; font-size: 2rem; margin-right: 20px; padding: 0.5rem 1rem;">
+                        <i style="font-weight: bold; display: inline-block; transform: scale(1.5, 1.2);">←</i>
+                    </a>
+                    <div class="logo">Registro de Nueva Compra</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            @if (!string.IsNullOrEmpty(ViewBag.Msj))
+            {
+                <div class="alert">
+                    @ViewBag.Msj
+                </div>
+            }
+
+            <form action="@Url.Action("RegistrarPrincipal", "Registro")" method="post">
+                <div class="form-group">
+                    <label asp-for="Descripcion">Descripción</label>
+                    <input asp-for="Descripcion" type="text" class="form-control" required />
+                    <span asp-validation-for="Descripcion" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Precio">Precio</label>
+                    <input asp-for="Precio" type="number" step="0.01" min="0.01" class="form-control" required />
+                    <span asp-validation-for="Precio" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Saldo">Saldo</label>
+                    <input asp-for="Saldo" type="number" step="0.01" min="0.01" class="form-control" required />
+                    <span asp-validation-for="Saldo" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Estado">Estado</label>
+                    <input asp-for="Estado" type="text" class="form-control" value="Pendiente" />
+                    <span asp-validation-for="Estado" class="validation-message"></span>
+                </div>
+
+                <button type="submit" class="btn-submit">Registrar Compra</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="custom-footer">
+        &copy; 2025 TechNova. Todos los derechos reservados.
+    </footer>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <script>
+            document.querySelector('form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                this.submit();
+                setTimeout(function() {
+                    window.location.href = '@Url.Action("ObtenerTodasLasCompras", "Registro")';
+                }, 500);
+            });
+        </script>
+    }
+</body>
+</html> 
